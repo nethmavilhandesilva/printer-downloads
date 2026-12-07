@@ -19,6 +19,16 @@
         "dambulla"
       ],
       "updated": "2026-12-07"
+    },
+    {
+      "id": "Sales-Hnd-2027.exe",
+      "name": "Sales-Hnd-2027.exe",
+      "path": "files/Sales-Hnd-2027.exe",
+      "img": "",
+      "towns": [
+        "dambulla"
+      ],
+      "updated": "2026-12-07"
     }
   ]
 }
