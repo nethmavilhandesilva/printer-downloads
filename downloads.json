@@ -29,6 +29,16 @@
         "dambulla"
       ],
       "updated": "2026-12-07"
+    },
+    {
+      "id": "Sales-NPW-Laser-2027.exe",
+      "name": "Sales-NPW-Laser-2027.exe",
+      "path": "files/Sales-NPW-Laser-2027.exe",
+      "img": "",
+      "towns": [
+        "dambulla"
+      ],
+      "updated": "2026-12-07"
     }
   ]
 }
