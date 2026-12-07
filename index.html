@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="google" content="notranslate" />
+<meta name="robots" content="noindex" />
+<title>Printer Downloads Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f6f8f5; --card: #ffffff; --text: #1f2a22; --muted: #5f6b62; --line: #dde3dc;
+    --green: #2f6b3c; --green-soft: #e5f1e7; --red: #b42318; --red-soft: #fdecea; --amber-soft: #fff4dc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #121613; --card: #1b211c; --text: #e6ece7; --muted: #9aa69d; --line: #2c352e;
+            --green: #6fbf80; --green-soft: #1f3324; --red: #ff8a80; --red-soft: #3a1f1d; --amber-soft: #3a3020; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", "Noto Sans Sinhala", sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 0 0 12px; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-bottom: 18px; }
+  label { display: block; font-weight: 600; margin: 12px 0 4px; }
+  .hint { color: var(--muted); font-size: 13px; font-weight: 400; }
+  input[type=text], input[type=password], select { width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; }
+  input[type=file] { font: inherit; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .towns { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px 14px; margin-top: 6px; }
+  .towns label { font-weight: 400; margin: 0; display: flex; gap: 8px; align-items: center; }
+  .towns .all { grid-column: 1 / -1; font-weight: 600; }
+  button { font: inherit; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--green); background: var(--green); color: #fff; cursor: pointer; }
+  button.ghost { background: transparent; color: var(--green); }
+  button.danger { background: transparent; color: var(--red); border-color: var(--red); }
+  button:disabled { opacity: .55; cursor: wait; }
+  .msg { margin-top: 12px; padding: 10px 12px; border-radius: 8px; display: none; white-space: pre-line; }
+  .msg.ok { display: block; background: var(--green-soft); }
+  .msg.err { display: block; background: var(--red-soft); color: var(--red); }
+  .msg.info { display: block; background: var(--amber-soft); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .chip { display: inline-block; background: var(--green-soft); border-radius: 999px; padding: 1px 9px; margin: 2px 4px 2px 0; font-size: 13px; }
+  .file { font-family: ui-monospace, Menlo, monospace; font-size: 13px; word-break: break-all; }
+  .actions { white-space: nowrap; }
+  .actions button { padding: 5px 10px; font-size: 13px; }
+  details summary { cursor: pointer; font-weight: 600; }
+  ol { padding-left: 20px; margin: 8px 0; }
+  @media (max-width: 640px) {
+    thead { display: none; }
+    tr { display: block; border-bottom: 1px solid var(--line); padding: 8px 0; }
+    td { display: block; border: 0; padding: 3px 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Printer Downloads Admin</h1>
+  <p class="sub">Upload a printer file, give it a name and pick the towns. It appears on those towns' "2027 අලුත් System එක ලබා ගැනීම" page within about 5 minutes.</p>
+
+  <section class="card" id="tokenCard">
+    <h2>1. Your GitHub key</h2>
+    <p class="hint" style="margin-top:0">Saving files needs a GitHub key (token) that can write to the <b>printer-downloads</b> repository. It is kept only in this browser.</p>
+    <div class="row">
+      <input type="password" id="token" placeholder="github_pat_... or ghp_..." style="flex:1;min-width:220px" autocomplete="off" />
+      <button id="saveToken">Save key</button>
+      <button class="ghost" id="forgetToken">Forget</button>
+    </div>
+    <div class="msg" id="tokenMsg"></div>
+    <details style="margin-top:12px">
+      <summary>How do I get a key?</summary>
+      <ol>
+        <li>Log in to GitHub as <b>nethmavilhandesilva</b> (or a user with write access to printer-downloads).</li>
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
+        <li>Token name: <i>printer downloads admin</i>. Expiration: 1 year.</li>
+        <li>Repository access: <b>Only select repositories</b> → choose <b>printer-downloads</b>.</li>
+        <li>Permissions → Repository permissions → <b>Contents</b>: <b>Read and write</b>.</li>
+        <li>Click <b>Generate token</b>, copy it, paste it above and click <b>Save key</b>.</li>
+      </ol>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2 id="formTitle">2. Add a file</h2>
+    <form id="form">
+      <label for="file">Printer file <span class="hint" id="fileHint">(.exe or .zip, up to 95 MB)</span></label>
+      <input type="file" id="file" accept=".exe,.zip,.msi" />
+
+      <label for="name">Name shown on the website</label>
+      <input type="text" id="name" placeholder="පොස් ප්‍රින්ටර් (Version 1)" required />
+
+      <label for="img">Picture</label>
+      <select id="img">
+        <option value="pos-printer.jpg">POS printer</option>
+        <option value="laser-printer.jpg">Laser printer</option>
+        <option value="">No picture</option>
+      </select>
+
+      <label>Towns that show this file</label>
+      <div class="towns" id="towns"><span class="hint">Loading towns...</span></div>
+
+      <div class="row" style="margin-top:18px">
+        <button type="submit" id="submit">Upload and save</button>
+        <button type="button" class="ghost" id="cancelEdit" style="display:none">Cancel editing</button>
+      </div>
+      <div class="msg" id="formMsg"></div>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="row" style="justify-content:space-between">
+      <h2 style="margin:0">3. Files on the websites</h2>
+      <button class="ghost" id="reload">Refresh</button>
+    </div>
+    <div class="msg" id="listMsg"></div>
+    <table style="margin-top:8px">
+      <thead><tr><th>Name</th><th>File</th><th>Towns</th><th></th></tr></thead>
+      <tbody id="list"><tr><td colspan="4" class="hint">Loading...</td></tr></tbody>
+    </table>
+  </section>
+</main>
+
+<script>
+const OWNER = 'nethmavilhandesilva';
+const REPO = 'printer-downloads';
+const BRANCH = 'main';
+const CATALOG = 'downloads.json';
+const TOWNS_URL = 'https://upload.lk/thabuththegama_backend/api/towns';
+const RAW = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/`;
+const MAX_BYTES = 95 * 1024 * 1024;
+/* Used only if the town list cannot be loaded from the backend */
+const FALLBACK_TOWNS = [
+  { slug: 'thabuththegama', name: 'තඹුත්තේගම', folder: 'Thabuththegama' },
+  { slug: 'bandarawela', name: 'බණ්ඩාරවෙල', folder: 'Bandarawela' },
+  { slug: 'katugastota', name: 'කටුගස්තොට', folder: 'Katugastota' },
+  { slug: 'keppetipola', name: 'කැප්පෙටිපොළ', folder: 'Keppetipola' },
+  { slug: 'megoda', name: 'මීගොඩ', folder: 'Megoda' },
+  { slug: 'veyangoda', name: 'වේයන්ගොඩ', folder: 'Veyangoda' },
+  { slug: 'dambulla', name: 'දඹුල්ල', folder: 'Dambulla' }
+];
+
+const $ = (id) => document.getElementById(id);
+let towns = [];
+let catalog = { files: [] };
+let editing = null; // id of the entry being edited
+
+/* ---------- small helpers ---------- */
+const store = {
+  get: (k) => { try { return localStorage.getItem(k) || ''; } catch (_) { return ''; } },
+  set: (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (_) {} }
+};
+function show(el, kind, text) { el.className = 'msg ' + kind; el.textContent = text; }
+function hide(el) { el.className = 'msg'; el.textContent = ''; }
+const townName = (slug) => { const t = towns.find((x) => x.slug === slug); return t ? `${t.folder || t.slug} (${t.name})` : slug; };
+const safeFileName = (n) => n.trim().replace(/\s+/g, '-').replace(/[^A-Za-z0-9._-]/g, '') || `file-${Date.now()}`;
+const b64ToText = (b64) => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, '')), (c) => c.charCodeAt(0)));
+const fileToB64 = (file) => new Promise((ok, bad) => {
+  const r = new FileReader();
+  r.onload = () => ok(String(r.result).split(',')[1] || '');
+  r.onerror = () => bad(new Error('Could not read the file from your computer.'));
+  r.readAsDataURL(file);
+});
+
+async function gh(path, opts = {}) {
+  const token = store.get('pd_token');
+  const headers = { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(opts.body ? { 'Content-Type': 'application/json' } : {}) };
+  if (token) headers.Authorization = `Bearer ${token}`;
+  const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}${path}`, { ...opts, headers, cache: 'no-store' });
+  const data = res.status === 204 ? {} : await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const err = new Error(data.message || `GitHub error ${res.status}`);
+    err.status = res.status;
+    throw err;
+  }
+  return data;
+}
+const explain = (e) => {
+  if (e.status === 401) return 'GitHub did not accept the key. It may be wrong or expired: make a new one (step 1).';
+  if (e.status === 403 || e.status === 404) return 'This key cannot write to printer-downloads. Make sure it has access to that repository with Contents: Read and write.';
+  if (e.status === 409 || e.status === 422) return 'Someone saved at the same moment. Click the button again.';
+  return e.message || String(e);
+};
+
+/* ---------- read ---------- */
+async function loadCatalog() {
+  try {
+    const f = await gh(`/contents/${CATALOG}?ref=${BRANCH}`);
+    const data = JSON.parse(b64ToText(f.content));
+    return { files: Array.isArray(data.files) ? data.files : [] };
+  } catch (e) {
+    if (e.status === 404) return { files: [] };
+    throw e;
+  }
+}
+
+async function loadTowns() {
+  try {
+    const r = await fetch(TOWNS_URL, { cache: 'no-store' });
+    if (!r.ok) throw new Error();
+    const list = await r.json();
+    towns = Array.isArray(list) && list.length ? list : FALLBACK_TOWNS;
+  } catch (_) { towns = FALLBACK_TOWNS; }
+  const box = $('towns');
+  box.innerHTML = '';
+  const add = (value, text, cls) => {
+    const l = document.createElement('label');
+    if (cls) l.className = cls;
+    const c = document.createElement('input');
+    c.type = 'checkbox'; c.value = value; c.name = 'town';
+    l.append(c, document.createTextNode(' ' + text));
+    box.append(l);
+    return c;
+  };
+  const all = add('all', 'All towns (including future towns)', 'all');
+  const each = towns.map((t) => add(t.slug, `${t.folder || t.slug} — ${t.name}`));
+  all.addEventListener('change', () => each.forEach((c) => { c.disabled = all.checked; if (all.checked) c.checked = false; }));
+}
+
+function renderList() {
+  const body = $('list');
+  body.innerHTML = '';
+  if (!catalog.files.length) {
+    body.innerHTML = '<tr><td colspan="4" class="hint">No files yet. Add one above.</td></tr>';
+    return;
+  }
+  for (const f of catalog.files) {
+    const tr = document.createElement('tr');
+    const tdName = document.createElement('td');
+    tdName.textContent = f.name;
+    const tdFile = document.createElement('td');
+    const a = document.createElement('a');
+    a.href = RAW + f.path.split('/').map(encodeURIComponent).join('/');
+    a.className = 'file'; a.textContent = f.path.replace(/^files\//, ''); a.rel = 'noopener';
+    tdFile.append(a);
+    const tdTowns = document.createElement('td');
+    for (const t of f.towns || []) {
+      const s = document.createElement('span');
+      s.className = 'chip'; s.textContent = t === 'all' ? 'All towns' : townName(t);
+      tdTowns.append(s);
+    }
+    const tdAct = document.createElement('td');
+    tdAct.className = 'actions';
+    const edit = document.createElement('button');
+    edit.className = 'ghost'; edit.textContent = 'Edit';
+    edit.onclick = () => startEdit(f.id);
+    const del = document.createElement('button');
+    del.className = 'danger'; del.textContent = 'Remove'; del.style.marginLeft = '6px';
+    del.onclick = () => removeEntry(f.id);
+    tdAct.append(edit, del);
+    tr.append(tdName, tdFile, tdTowns, tdAct);
+    body.append(tr);
+  }
+}
+
+async function refresh() {
+  hide($('listMsg'));
+  try { catalog = await loadCatalog(); renderList(); }
+  catch (e) { show($('listMsg'), 'err', 'Could not load the list: ' + explain(e)); }
+}
+
+/* ---------- write: one commit with every change ---------- */
+async function commit(changes, message) {
+  const ref = await gh(`/git/ref/heads/${BRANCH}`);
+  const head = await gh(`/git/commits/${ref.object.sha}`);
+  const tree = [];
+  for (const c of changes) {
+    if (c.remove) { tree.push({ path: c.path, mode: '100644', type: 'blob', sha: null }); continue; }
+    const blob = await gh('/git/blobs', { method: 'POST', body: JSON.stringify(c.base64 != null ? { content: c.base64, encoding: 'base64' } : { content: c.text, encoding: 'utf-8' }) });
+    tree.push({ path: c.path, mode: '100644', type: 'blob', sha: blob.sha });
+  }
+  const newTree = await gh('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: head.tree.sha, tree }) });
+  const newCommit = await gh('/git/commits', { method: 'POST', body: JSON.stringify({ message, tree: newTree.sha, parents: [ref.object.sha] }) });
+  await gh(`/git/refs/heads/${BRANCH}`, { method: 'PATCH', body: JSON.stringify({ sha: newCommit.sha }) });
+}
+const catalogText = (c) => JSON.stringify({ files: c.files }, null, 2) + '\n';
+
+function needToken() {
+  if (store.get('pd_token')) return false;
+  show($('formMsg'), 'err', 'Add your GitHub key first (step 1).');
+  $('token').focus();
+  return true;
+}
+
+/* ---------- add / edit ---------- */
+function selectedTowns() {
+  const boxes = [...document.querySelectorAll('input[name=town]')];
+  if (boxes.find((b) => b.value === 'all' && b.checked)) return ['all'];
+  return boxes.filter((b) => b.checked && b.value !== 'all').map((b) => b.value);
+}
+
+function startEdit(id) {
+  const f = catalog.files.find((x) => x.id === id);
+  if (!f) return;
+  editing = id;
+  $('formTitle').textContent = `2. Edit "${f.name}"`;
+  $('fileHint').textContent = '(leave empty to keep the current file, or choose a new version)';
+  $('name').value = f.name;
+  $('img').value = f.img || '';
+  const boxes = [...document.querySelectorAll('input[name=town]')];
+  boxes.forEach((b) => { b.checked = (f.towns || []).includes(b.value); b.disabled = false; });
+  if ((f.towns || []).includes('all')) boxes.filter((b) => b.value !== 'all').forEach((b) => { b.disabled = true; });
+  $('submit').textContent = 'Save changes';
+  $('cancelEdit').style.display = '';
+  hide($('formMsg'));
+  window.scrollTo({ top: $('form').offsetTop - 80, behavior: 'smooth' });
+}
+
+function resetForm() {
+  editing = null;
+  $('form').reset();
+  document.querySelectorAll('input[name=town]').forEach((b) => { b.disabled = false; });
+  $('formTitle').textContent = '2. Add a file';
+  $('fileHint').textContent = '(.exe or .zip, up to 95 MB)';
+  $('submit').textContent = 'Upload and save';
+  $('cancelEdit').style.display = 'none';
+}
+
+$('form').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  hide($('formMsg'));
+  if (needToken()) return;
+  const file = $('file').files[0];
+  const name = $('name').value.trim();
+  const img = $('img').value;
+  const chosen = selectedTowns();
+  if (!editing && !file) return show($('formMsg'), 'err', 'Choose the printer file.');
+  if (!name) return show($('formMsg'), 'err', 'Enter the name shown on the website.');
+  if (!chosen.length) return show($('formMsg'), 'err', 'Tick "All towns" or at least one town.');
+  if (file && file.size > MAX_BYTES) return show($('formMsg'), 'err', 'This file is larger than 95 MB. GitHub cannot store it this way.');
+
+  const btn = $('submit');
+  btn.disabled = true;
+  try {
+    const fresh = await loadCatalog(); // start from the latest list, in case someone else saved meanwhile
+    const changes = [];
+    let entry = editing ? fresh.files.find((x) => x.id === editing) : null;
+    if (editing && !entry) throw new Error('This file was removed by someone else. Click Refresh.');
+
+    let path = entry ? entry.path : '';
+    if (file) {
+      const newPath = 'files/' + safeFileName(file.name);
+      const other = fresh.files.find((x) => x.path === newPath && x.id !== editing);
+      if (other && !confirm(`A file called ${newPath.slice(6)} is already used by "${other.name}". Replace it with this new one? (Both entries will download the new file.)`)) { btn.disabled = false; return; }
+      show($('formMsg'), 'info', `Uploading ${file.name} (${(file.size / 1048576).toFixed(1)} MB)... please wait.`);
+      changes.push({ path: newPath, base64: await fileToB64(file) });
+      if (entry && entry.path !== newPath && !fresh.files.some((x) => x.path === entry.path && x.id !== editing)) changes.push({ path: entry.path, remove: true });
+      path = newPath;
+    }
+
+    const updated = { id: entry ? entry.id : path.slice(6), name, path, img, towns: chosen, updated: new Date().toISOString().slice(0, 10) };
+    if (!entry && fresh.files.some((x) => x.id === updated.id)) updated.id = `${updated.id}-${Date.now()}`;
+    fresh.files = entry ? fresh.files.map((x) => (x.id === entry.id ? updated : x)) : [...fresh.files, updated];
+    changes.push({ path: CATALOG, text: catalogText(fresh) });
+
+    await commit(changes, `${entry ? 'Update' : 'Add'} ${name} (${chosen.join(', ')})`);
+    catalog = fresh;
+    renderList();
+    resetForm();
+    show($('formMsg'), 'ok', `Saved "${name}" for ${chosen[0] === 'all' ? 'all towns' : chosen.map(townName).join(', ')}.\nThe websites show it within about 5 minutes.`);
+  } catch (e) {
+    show($('formMsg'), 'err', 'Not saved: ' + explain(e));
+  } finally {
+    btn.disabled = false;
+  }
+});
+$('cancelEdit').onclick = () => { resetForm(); hide($('formMsg')); };
+
+/* ---------- remove ---------- */
+async function removeEntry(id) {
+  if (!store.get('pd_token')) { show($('listMsg'), 'err', 'Add your GitHub key first (step 1).'); return; }
+  const f = catalog.files.find((x) => x.id === id);
+  if (!f || !confirm(`Remove "${f.name}" from every website?`)) return;
+  hide($('listMsg'));
+  try {
+    const fresh = await loadCatalog();
+    const gone = fresh.files.find((x) => x.id === id);
+    fresh.files = fresh.files.filter((x) => x.id !== id);
+    const changes = [{ path: CATALOG, text: catalogText(fresh) }];
+    if (gone && !fresh.files.some((x) => x.path === gone.path)) changes.push({ path: gone.path, remove: true });
+    await commit(changes, `Remove ${f.name}`);
+    catalog = fresh;
+    renderList();
+    if (editing === id) resetForm();
+    show($('listMsg'), 'ok', `Removed "${f.name}". The websites stop showing it within about 5 minutes.`);
+  } catch (e) {
+    show($('listMsg'), 'err', 'Not removed: ' + explain(e));
+  }
+}
+
+/* ---------- key ---------- */
+async function checkToken() {
+  const t = store.get('pd_token');
+  if (!t) { show($('tokenMsg'), 'info', 'No key saved yet. You can see the list, but saving needs a key.'); return; }
+  try {
+    const repo = await gh('');
+    if (repo.permissions && repo.permissions.push) show($('tokenMsg'), 'ok', 'Key saved. You can upload and change files.');
+    else show($('tokenMsg'), 'err', 'This key can read but not write. Give it Contents: Read and write on printer-downloads.');
+  } catch (e) { show($('tokenMsg'), 'err', explain(e)); }
+}
+$('saveToken').onclick = () => { store.set('pd_token', $('token').value.trim()); $('token').value = ''; checkToken(); };
+$('forgetToken').onclick = () => { store.set('pd_token', ''); checkToken(); };
+$('reload').onclick = refresh;
+
+loadTowns().then(refresh);
+checkToken();
+</script>
+</body>
+</html>
