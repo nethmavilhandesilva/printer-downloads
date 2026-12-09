@@ -89,6 +89,16 @@
         "thabuththegama"
       ],
       "updated": "2026-12-09"
+    },
+    {
+      "id": "Sales-THA-POSTool-01-2026-2027.exe",
+      "name": "Sales-THA-POSTool-01-2026-2027.exe",
+      "path": "files/Sales-THA-POSTool-01-2026-2027.exe",
+      "img": "pos-printer.jpg",
+      "towns": [
+        "thabuththegama"
+      ],
+      "updated": "2026-12-09"
     }
   ]
 }
