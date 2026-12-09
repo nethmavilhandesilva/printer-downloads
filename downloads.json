@@ -79,6 +79,16 @@
         "dambulla"
       ],
       "updated": "2026-12-07"
+    },
+    {
+      "id": "Sales-THA-LaserTool-2026-2027.exe",
+      "name": "Sales-THA-LaserTool-2026-2027.exe",
+      "path": "files/Sales-THA-LaserTool-2026-2027.exe",
+      "img": "laser-printer.jpg",
+      "towns": [
+        "thabuththegama"
+      ],
+      "updated": "2026-12-09"
     }
   ]
 }
