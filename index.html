@@ -58,7 +58,7 @@
 <body>
 <main>
   <h1>Printer Downloads Admin</h1>
-  <p class="sub">Upload a printer file, give it a name and pick the towns. It appears on those towns' "2027 අලුත් System එක ලබා ගැනීම" page within about 5 minutes.</p>
+  <p class="sub">Upload a printer file or a PDF, give it a name and pick the towns. Printer files appear on those towns' "2027 අලුත් System එක ලබා ගැනීම" page, PDFs on their Seller Dashboard, within about 5 minutes.</p>
 
   <section class="card" id="tokenCard">
     <h2>1. Your GitHub key</h2>
@@ -85,8 +85,14 @@
   <section class="card">
     <h2 id="formTitle">2. Add a file</h2>
     <form id="form">
-      <label for="file">Printer file <span class="hint" id="fileHint">(.exe or .zip, up to 95 MB)</span></label>
-      <input type="file" id="file" accept=".exe,.zip,.msi" />
+      <label for="file">File <span class="hint" id="fileHint">(.exe, .zip or .pdf, up to 95 MB)</span></label>
+      <input type="file" id="file" accept=".exe,.zip,.msi,.pdf" />
+
+      <label for="place">Show on</label>
+      <select id="place">
+        <option value="downloads">"2027 අලුත් System එක ලබා ගැනීම" page (printer files)</option>
+        <option value="seller">Seller Dashboard (PDF guides)</option>
+      </select>
 
       <label for="name">Name shown on the website</label>
       <input type="text" id="name" placeholder="පොස් ප්‍රින්ටර් (Version 1)" required />
@@ -116,8 +122,8 @@
     </div>
     <div class="msg" id="listMsg"></div>
     <table style="margin-top:8px">
-      <thead><tr><th>Name</th><th>File</th><th>Towns</th><th></th></tr></thead>
-      <tbody id="list"><tr><td colspan="4" class="hint">Loading...</td></tr></tbody>
+      <thead><tr><th>Name</th><th>File</th><th>Shown on</th><th>Towns</th><th></th></tr></thead>
+      <tbody id="list"><tr><td colspan="5" class="hint">Loading...</td></tr></tbody>
     </table>
   </section>
 </main>
@@ -222,7 +228,7 @@ function renderList() {
   const body = $('list');
   body.innerHTML = '';
   if (!catalog.files.length) {
-    body.innerHTML = '<tr><td colspan="4" class="hint">No files yet. Add one above.</td></tr>';
+    body.innerHTML = '<tr><td colspan="5" class="hint">No files yet. Add one above.</td></tr>';
     return;
   }
   for (const f of catalog.files) {
@@ -234,6 +240,8 @@ function renderList() {
     a.href = RAW + f.path.split('/').map(encodeURIComponent).join('/');
     a.className = 'file'; a.textContent = f.path.replace(/^files\//, ''); a.rel = 'noopener';
     tdFile.append(a);
+    const tdPlace = document.createElement('td');
+    tdPlace.textContent = f.place === 'seller' ? 'Seller Dashboard' : 'Downloads page';
     const tdTowns = document.createElement('td');
     for (const t of f.towns || []) {
       const s = document.createElement('span');
@@ -249,7 +257,7 @@ function renderList() {
     del.className = 'danger'; del.textContent = 'Remove'; del.style.marginLeft = '6px';
     del.onclick = () => removeEntry(f.id);
     tdAct.append(edit, del);
-    tr.append(tdName, tdFile, tdTowns, tdAct);
+    tr.append(tdName, tdFile, tdPlace, tdTowns, tdAct);
     body.append(tr);
   }
 }
@@ -298,6 +306,7 @@ function startEdit(id) {
   $('fileHint').textContent = '(leave empty to keep the current file, or choose a new version)';
   $('name').value = f.name;
   $('img').value = f.img || '';
+  $('place').value = f.place === 'seller' ? 'seller' : 'downloads';
   const boxes = [...document.querySelectorAll('input[name=town]')];
   boxes.forEach((b) => { b.checked = (f.towns || []).includes(b.value); b.disabled = false; });
   if ((f.towns || []).includes('all')) boxes.filter((b) => b.value !== 'all').forEach((b) => { b.disabled = true; });
@@ -312,7 +321,7 @@ function resetForm() {
   $('form').reset();
   document.querySelectorAll('input[name=town]').forEach((b) => { b.disabled = false; });
   $('formTitle').textContent = '2. Add a file';
-  $('fileHint').textContent = '(.exe or .zip, up to 95 MB)';
+  $('fileHint').textContent = '(.exe, .zip or .pdf, up to 95 MB)';
   $('submit').textContent = 'Upload and save';
   $('cancelEdit').style.display = 'none';
 }
@@ -323,9 +332,10 @@ $('form').addEventListener('submit', async (ev) => {
   if (needToken()) return;
   const file = $('file').files[0];
   const name = $('name').value.trim();
-  const img = $('img').value;
+  const place = $('place').value === 'seller' ? 'seller' : 'downloads';
+  const img = place === 'seller' ? '' : $('img').value;
   const chosen = selectedTowns();
-  if (!editing && !file) return show($('formMsg'), 'err', 'Choose the printer file.');
+  if (!editing && !file) return show($('formMsg'), 'err', 'Choose the file.');
   if (!name) return show($('formMsg'), 'err', 'Enter the name shown on the website.');
   if (!chosen.length) return show($('formMsg'), 'err', 'Tick "All towns" or at least one town.');
   if (file && file.size > MAX_BYTES) return show($('formMsg'), 'err', 'This file is larger than 95 MB. GitHub cannot store it this way.');
@@ -349,7 +359,7 @@ $('form').addEventListener('submit', async (ev) => {
       path = newPath;
     }
 
-    const updated = { id: entry ? entry.id : path.slice(6), name, path, img, towns: chosen, updated: new Date().toISOString().slice(0, 10) };
+    const updated = { id: entry ? entry.id : path.slice(6), name, path, img, place, towns: chosen, updated: new Date().toISOString().slice(0, 10) };
     if (!entry && fresh.files.some((x) => x.id === updated.id)) updated.id = `${updated.id}-${Date.now()}`;
     fresh.files = entry ? fresh.files.map((x) => (x.id === entry.id ? updated : x)) : [...fresh.files, updated];
     changes.push({ path: CATALOG, text: catalogText(fresh) });
@@ -366,6 +376,14 @@ $('form').addEventListener('submit', async (ev) => {
   }
 });
 $('cancelEdit').onclick = () => { resetForm(); hide($('formMsg')); };
+/* A PDF goes to the Seller Dashboard by default, other files to the downloads page; no picture for PDFs. */
+$('file').addEventListener('change', () => {
+  const f = $('file').files[0];
+  if (!f) return;
+  const pdf = /\.pdf$/i.test(f.name);
+  $('place').value = pdf ? 'seller' : 'downloads';
+  if (pdf) $('img').value = '';
+});
 
 /* ---------- remove ---------- */
 async function removeEntry(id) {
