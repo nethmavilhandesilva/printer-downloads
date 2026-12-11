@@ -95,10 +95,11 @@
       "name": "Sales-THA-POSTool-01-2026-2027.exe",
       "path": "files/Sales-THA-POSTool-01-2026-2027.exe",
       "img": "pos-printer.jpg",
+      "place": "downloads",
       "towns": [
         "thabuththegama"
       ],
-      "updated": "2026-12-09"
+      "updated": "2026-12-11"
     },
     {
       "id": "Sales-THA-POSTool-02-2026-2027.exe",
