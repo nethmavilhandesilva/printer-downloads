@@ -122,6 +122,17 @@
         "all"
       ],
       "updated": "2026-12-10"
+    },
+    {
+      "id": "Sales-BAN-2026-2027.exe",
+      "name": "ප්‍රින්ටර්",
+      "path": "files/Sales-BAN-2026-2027.exe",
+      "img": "",
+      "place": "downloads",
+      "towns": [
+        "bandarawela"
+      ],
+      "updated": "2026-12-15"
     }
   ]
 }
