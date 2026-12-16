@@ -126,13 +126,13 @@
     {
       "id": "Sales-BAN-2026-2027.exe",
       "name": "Sales-BAN-2026-2027.exe",
-      "path": "files/Sales-BAN-2026-2027.exe",
+      "path": "files/BAN-TOOL-2026-2027.exe",
       "img": "",
       "place": "downloads",
       "towns": [
         "bandarawela"
       ],
-      "updated": "2026-12-15"
+      "updated": "2026-12-16"
     }
   ]
 }
