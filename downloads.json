@@ -133,6 +133,17 @@
         "bandarawela"
       ],
       "updated": "2026-12-16"
+    },
+    {
+      "id": "KAT-LASER-2026-2027.exe",
+      "name": "KAT-LASER-2026-2027.exe",
+      "path": "files/KAT-LASER-2026-2027.exe",
+      "img": "laser-printer.jpg",
+      "place": "downloads",
+      "towns": [
+        "katugastota"
+      ],
+      "updated": "2026-12-17"
     }
   ]
 }
