@@ -155,6 +155,17 @@
         "katugastota"
       ],
       "updated": "2026-12-17"
+    },
+    {
+      "id": "KAT-SAM-2026-2027.exe",
+      "name": "KAT-SAM-2026-2027.exe",
+      "path": "files/KAT-SAM-2026-2027.exe",
+      "img": "",
+      "place": "seller",
+      "towns": [
+        "katugastota"
+      ],
+      "updated": "2026-12-17"
     }
   ]
 }
