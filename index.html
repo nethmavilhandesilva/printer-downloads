@@ -58,7 +58,7 @@
 <body>
 <main>
   <h1>Printer Downloads Admin</h1>
-  <p class="sub">Upload a printer file or a PDF, give it a name and pick the towns. Printer files appear on those towns' "2027 අලුත් System එක ලබා ගැනීම" page, PDFs on their Seller Dashboard, within about 5 minutes.</p>
+  <p class="sub">Upload a printer file or a PDF, give it a name and pick the towns. Choose where it shows: the public "2027 අලුත් System එක ලබා ගැනීම" page, or only the Seller Dashboard (signed-in sellers). Changes show within about 5 minutes.</p>
 
   <section class="card" id="tokenCard">
     <h2>1. Your GitHub key</h2>
@@ -90,9 +90,10 @@
 
       <label for="place">Show on</label>
       <select id="place">
-        <option value="downloads">"2027 අලුත් System එක ලබා ගැනීම" page (printer files)</option>
-        <option value="seller">Seller Dashboard (PDF guides)</option>
+        <option value="downloads">"2027 අලුත් System එක ලබා ගැනීම" page (everyone)</option>
+        <option value="seller">Seller Dashboard only (signed-in sellers): exe files, PDFs...</option>
       </select>
+      <p class="hint" style="margin:4px 0 0">A .pdf picks "Seller Dashboard only" for you. For an .exe, pick here where it should show.</p>
 
       <label for="name">Name shown on the website</label>
       <input type="text" id="name" placeholder="පොස් ප්‍රින්ටර් (Version 1)" required />
@@ -241,7 +242,7 @@ function renderList() {
     a.className = 'file'; a.textContent = f.path.replace(/^files\//, ''); a.rel = 'noopener';
     tdFile.append(a);
     const tdPlace = document.createElement('td');
-    tdPlace.textContent = f.place === 'seller' ? 'Seller Dashboard' : 'Downloads page';
+    tdPlace.textContent = f.place === 'seller' ? 'Seller Dashboard only' : 'Downloads page';
     const tdTowns = document.createElement('td');
     for (const t of f.towns || []) {
       const s = document.createElement('span');
@@ -307,6 +308,7 @@ function startEdit(id) {
   $('name').value = f.name;
   $('img').value = f.img || '';
   $('place').value = f.place === 'seller' ? 'seller' : 'downloads';
+  placeTouched = true;   // editing: keep this entry's place even if a new file is chosen
   const boxes = [...document.querySelectorAll('input[name=town]')];
   boxes.forEach((b) => { b.checked = (f.towns || []).includes(b.value); b.disabled = false; });
   if ((f.towns || []).includes('all')) boxes.filter((b) => b.value !== 'all').forEach((b) => { b.disabled = true; });
@@ -324,6 +326,7 @@ function resetForm() {
   $('fileHint').textContent = '(.exe, .zip or .pdf, up to 95 MB)';
   $('submit').textContent = 'Upload and save';
   $('cancelEdit').style.display = 'none';
+  placeTouched = false;
 }
 
 $('form').addEventListener('submit', async (ev) => {
@@ -376,14 +379,17 @@ $('form').addEventListener('submit', async (ev) => {
   }
 });
 $('cancelEdit').onclick = () => { resetForm(); hide($('formMsg')); };
+let placeTouched = false;
 /* A PDF goes to the Seller Dashboard by default, other files to the downloads page; no picture for PDFs. */
 $('file').addEventListener('change', () => {
   const f = $('file').files[0];
   if (!f) return;
+  if (placeTouched) return;   // keep what the user picked
   const pdf = /\.pdf$/i.test(f.name);
   $('place').value = pdf ? 'seller' : 'downloads';
   if (pdf) $('img').value = '';
 });
+$('place').addEventListener('change', () => { placeTouched = true; });
 
 /* ---------- remove ---------- */
 async function removeEntry(id) {
