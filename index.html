@@ -58,7 +58,7 @@
 <body>
 <main>
   <h1>Printer Downloads Admin</h1>
-  <p class="sub">Upload a printer file or a PDF, give it a name and pick the towns. Choose where it shows: the public "2027 අලුත් System එක ලබා ගැනීම" page, or only the Seller Dashboard (signed-in sellers). Changes show within about 5 minutes.</p>
+  <p class="sub">Upload a printer file or a PDF, give it a name and pick the towns. Choose where it shows: the "2027 අලුත් System එක ලබා ගැනීම" page, the "සේවා විමසන්න" page, or only the Seller Dashboard (signed-in sellers). Changes show within about 5 minutes.</p>
 
   <section class="card" id="tokenCard">
     <h2>1. Your GitHub key</h2>
@@ -92,6 +92,7 @@
       <select id="place">
         <option value="downloads">"2027 අලුත් System එක ලබා ගැනීම" page (everyone)</option>
         <option value="seller">Seller Dashboard only (signed-in sellers): exe files, PDFs...</option>
+        <option value="services">"සේවා විමසන්න" page only (everyone)</option>
       </select>
       <p class="hint" style="margin:4px 0 0">A .pdf picks "Seller Dashboard only" for you. For an .exe, pick here where it should show.</p>
 
@@ -242,7 +243,7 @@ function renderList() {
     a.className = 'file'; a.textContent = f.path.replace(/^files\//, ''); a.rel = 'noopener';
     tdFile.append(a);
     const tdPlace = document.createElement('td');
-    tdPlace.textContent = f.place === 'seller' ? 'Seller Dashboard only' : 'Downloads page';
+    tdPlace.textContent = f.place === 'seller' ? 'Seller Dashboard only' : f.place === 'services' ? 'සේවා විමසන්න page' : 'Downloads page';
     const tdTowns = document.createElement('td');
     for (const t of f.towns || []) {
       const s = document.createElement('span');
@@ -307,7 +308,7 @@ function startEdit(id) {
   $('fileHint').textContent = '(leave empty to keep the current file, or choose a new version)';
   $('name').value = f.name;
   $('img').value = f.img || '';
-  $('place').value = f.place === 'seller' ? 'seller' : 'downloads';
+  $('place').value = ['seller', 'services'].includes(f.place) ? f.place : 'downloads';
   placeTouched = true;   // editing: keep this entry's place even if a new file is chosen
   const boxes = [...document.querySelectorAll('input[name=town]')];
   boxes.forEach((b) => { b.checked = (f.towns || []).includes(b.value); b.disabled = false; });
@@ -335,8 +336,8 @@ $('form').addEventListener('submit', async (ev) => {
   if (needToken()) return;
   const file = $('file').files[0];
   const name = $('name').value.trim();
-  const place = $('place').value === 'seller' ? 'seller' : 'downloads';
-  const img = place === 'seller' ? '' : $('img').value;
+  const place = ['seller', 'services'].includes($('place').value) ? $('place').value : 'downloads';
+  const img = place === 'downloads' ? $('img').value : '';
   const chosen = selectedTowns();
   if (!editing && !file) return show($('formMsg'), 'err', 'Choose the file.');
   if (!name) return show($('formMsg'), 'err', 'Enter the name shown on the website.');
