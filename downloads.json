@@ -144,6 +144,17 @@
         "katugastota"
       ],
       "updated": "2026-12-17"
+    },
+    {
+      "id": "KAT-POS-2026-2027.exe",
+      "name": "KAT-POS-2026-2027.exe",
+      "path": "files/KAT-POS-2026-2027.exe",
+      "img": "pos-printer.jpg",
+      "place": "downloads",
+      "towns": [
+        "katugastota"
+      ],
+      "updated": "2026-12-17"
     }
   ]
 }
