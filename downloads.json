@@ -166,6 +166,17 @@
         "katugastota"
       ],
       "updated": "2026-12-17"
+    },
+    {
+      "id": "KEP-Sales-Laser-2026-2027.exe",
+      "name": "KEP-Sales-Laser-2026-2027.exe",
+      "path": "files/KEP-Sales-Laser-2026-2027.exe",
+      "img": "laser-printer.jpg",
+      "place": "downloads",
+      "towns": [
+        "keppetipola"
+      ],
+      "updated": "2026-12-18"
     }
   ]
 }
