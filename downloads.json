@@ -177,6 +177,17 @@
         "keppetipola"
       ],
       "updated": "2026-12-18"
+    },
+    {
+      "id": "KEP-Sales-POS-2026-2027.exe",
+      "name": "KEP-Sales-POS-2026-2027.exe",
+      "path": "files/KEP-Sales-POS-2026-2027.exe",
+      "img": "pos-printer.jpg",
+      "place": "downloads",
+      "towns": [
+        "keppetipola"
+      ],
+      "updated": "2026-12-18"
     }
   ]
 }
