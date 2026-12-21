@@ -188,6 +188,17 @@
         "keppetipola"
       ],
       "updated": "2026-12-18"
+    },
+    {
+      "id": "Sales-Laser-2026-2027.exe",
+      "name": "Sales-Laser-2026-2027.exe",
+      "path": "files/Sales-Laser-2026-2027.exe",
+      "img": "laser-printer.jpg",
+      "place": "downloads",
+      "towns": [
+        "megoda"
+      ],
+      "updated": "2026-12-21"
     }
   ]
 }
