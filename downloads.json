@@ -199,6 +199,17 @@
         "megoda"
       ],
       "updated": "2026-12-21"
+    },
+    {
+      "id": "Sales-POS-2026-2027.exe",
+      "name": "Sales-POS-2026-2027.exe",
+      "path": "files/Sales-POS-2026-2027.exe",
+      "img": "pos-printer.jpg",
+      "place": "downloads",
+      "towns": [
+        "megoda"
+      ],
+      "updated": "2026-12-21"
     }
   ]
 }
