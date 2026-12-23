@@ -243,6 +243,17 @@
         "veyangoda"
       ],
       "updated": "2026-12-23"
+    },
+    {
+      "id": "VEY-Sales-POS-Tool-2026-2027.exe",
+      "name": "VEY-Sales-POS-Tool-2026-2027.exe",
+      "path": "files/VEY-Sales-POS-Tool-2026-2027.exe",
+      "img": "pos-printer.jpg",
+      "place": "downloads",
+      "towns": [
+        "veyangoda"
+      ],
+      "updated": "2026-12-23"
     }
   ]
 }
