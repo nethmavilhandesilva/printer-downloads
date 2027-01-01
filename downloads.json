@@ -254,6 +254,17 @@
         "veyangoda"
       ],
       "updated": "2026-12-23"
+    },
+    {
+      "id": "Sales-Common-2026-2027-1.exe",
+      "name": "Sales-Common-2026-2027.exe",
+      "path": "files/Sales-Common-2026-2027-1.exe",
+      "img": "pos-printer.jpg",
+      "place": "downloads",
+      "towns": [
+        "megoda"
+      ],
+      "updated": "2027-01-01"
     }
   ]
 }
